@@ -1,0 +1,20 @@
+.inputs-vazio {
+	border: 0px !important;
+	background-color: white !important;
+	padding: 0 !important;
+}
+
+.make-img-clickable {
+	cursor: pointer;
+	float: right;
+	width: 0.8rem;
+}
+
+.espacamento-box {
+	margin-right: 0.8rem;
+	margin-top: 0.8rem;
+}
+
+.checkboxLabel {
+	margin-right: 0.8rem !important;
+}

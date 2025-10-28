@@ -1,0 +1,53 @@
+.botao-add-green {
+	background-color: #007d43 !important;
+	color: white !important;
+}
+
+/* Index */
+.btn-submit{
+	border-radius: 0 !important;
+	border-bottom-right-radius: 8px !important;
+	border-top-right-radius: 8px !important;
+}
+.form-control{
+	background-color: #F9F9F9!important;
+}
+.input-group button[type="submit"], .adicionar-escala{
+	background-color: #007D43 !important;
+	color:#FFFFFF !important;
+}
+.btn-drop{
+	background-color: #FFFFFF;
+}
+.page-item.active .page-link{
+	background-color: #007D43 !important;
+}
+/* Formulario */
+
+.titulo-escala{
+	color: #434343;
+	margin: 0 0 2% 2%;
+}
+.btn-cadastrar{
+	background-color: #007D42;
+	color: #FFFFFF;
+}
+.btn-cancelar{
+	background-color: #D2D2D2;
+	color:#636363;
+}
+.olho-senha{
+	margin-left: -8%;
+	height: 15px;
+	width: 20px;
+	align-self: center;
+}
+/* nav */
+.nav-link.active{
+	border: 0 !important;
+	border-top: 5px solid #007D43 !important;
+	margin-bottom: 5px !important;
+}
+.nav-link{
+	font-size: 20px;
+}

@@ -1,0 +1,19 @@
+@charset "ISO-8859-1";
+
+.limit-span-menu {
+	display: block;
+	width: 150px;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+@media (max-width: 600px){ 
+  .limit-space-button {
+    display: block;
+	width: 152px;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+   }
+}

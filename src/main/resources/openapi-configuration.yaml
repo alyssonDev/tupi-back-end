@@ -1,0 +1,11 @@
+openapi: "3.0.1"
+info:
+  title: "TUPI API"
+  version: "1.0.0"
+servers:
+  - url: "/rest"
+    description: "Base path for all APIs"
+resourcePackages:
+  - "mobi.audax.base.restful"
+prettyPrint: true
+cacheTTL: 0
