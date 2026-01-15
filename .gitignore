@@ -32,3 +32,8 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+.docker
+.vscode/
+target/
+nb-configuration.xml

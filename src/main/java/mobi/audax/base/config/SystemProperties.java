@@ -48,6 +48,9 @@ public class SystemProperties {
     @Value("${pagbank.public.key}")
     private String pagbankPublicKeyUrl;
 
+    @Value("${pagbank.token}")
+    private String pagbankToken;
+
     @Value("${pagbank.cobranca.cartao.credit.url}")
     private String pagbankCobrancaCartaoCreditUrl;
 

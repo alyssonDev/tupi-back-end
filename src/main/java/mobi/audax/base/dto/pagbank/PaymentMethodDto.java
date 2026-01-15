@@ -16,5 +16,6 @@ public class PaymentMethodDto implements Serializable {
     private TypePayment type;
     private Integer installments;
     private CardDto card;
+    private boolean capture;
 
 }

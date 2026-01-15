@@ -85,6 +85,46 @@ public class EncryptorAesGcmPassword {
 
     }
 
+    public static void main(String[] args) {
+        try {
+            // 1. Criamos um "mock" manual das propriedades
+            SystemProperties mockProps = new SystemProperties() {
+                @Override
+                public String getEncryptPass() {
+                    return "j]h82[V8HeGF-vG_"; // Use a senha que está no seu .properties
+                }
+            };
+
+            // 2. Instanciamos o Encryptor e injetamos as propriedades manualmente
+            EncryptorAesGcmPassword encryptor = new EncryptorAesGcmPassword();
+
+            // Como o campo é privado e o Spring usa reflexão,
+            // em um teste real usaríamos ReflectionTestUtils,
+            // mas para um main simples, vamos ajustar a visibilidade ou usar um Mock.
+            // DICA: Se você mudar o @Autowired para um construtor, fica mais fácil testar.
+
+            // Para este exemplo funcionar no seu main, você precisará setar o campo via Reflexão:
+            java.lang.reflect.Field field = EncryptorAesGcmPassword.class.getDeclaredField("properties");
+            field.setAccessible(true);
+            field.set(encryptor, mockProps);
+
+            // 3. Teste com número de cartão
+            String numeroCartao = "5502094988998758";
+            System.out.println("Cartão Original: " + numeroCartao);
+
+            // Criptografando
+            String cartaoCriptografado = encryptor.encrypt(numeroCartao.getBytes(StandardCharsets.UTF_8));
+            System.out.println("Criptografado (Base64): " + cartaoCriptografado);
+
+            // Descriptografando para conferir
+            String cartaoDescriptografado = encryptor.decrypt(cartaoCriptografado);
+            System.out.println("Descriptografado: " + cartaoDescriptografado);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 //    public static void main(String[] args) throws Exception {
 //
 //        String OUTPUT_FORMAT = "%-30s:%s";

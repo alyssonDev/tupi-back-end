@@ -80,21 +80,21 @@ public class Util {
     public static int monthToNumber(String mes) {
         mes = mes.toUpperCase();
 
-        return switch (mes) {
-            case "JANEIRO" -> 1;
-            case "FEVEREIRO" -> 2;
-            case "MARÇO" -> 3;
-            case "ABRIL" -> 4;
-            case "MAIO" -> 5;
-            case "JUNHO" -> 6;
-            case "JULHO" -> 7;
-            case "AGOSTO" -> 8;
-            case "SETEMBRO" -> 9;
-            case "OUTUBRO" -> 10;
-            case "NOVEMBRO" -> 11;
-            case "DEZEMBRO" -> 12;
-            default -> 0;
-        };
+        switch (mes) {
+            case "JANEIRO": return 1;
+            case "FEVEREIRO": return 2;
+            case "MARÇO": return 3;
+            case "ABRIL": return 4;
+            case "MAIO": return 5;
+            case "JUNHO": return 6;
+            case "JULHO": return 7;
+            case "AGOSTO": return 8;
+            case "SETEMBRO": return 9;
+            case "OUTUBRO": return 10;
+            case "NOVEMBRO": return 11;
+            case "DEZEMBRO": return 12;
+            default: return 0;
+        }
     }
 
     /**
@@ -507,10 +507,10 @@ public class Util {
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(date);
         switch (type) {
-            case 0 -> calendar.add(Calendar.HOUR, tempo);
-            case 1 -> calendar.add(Calendar.MINUTE, tempo);
-            case 2 -> calendar.add(Calendar.SECOND, tempo);
-            default -> calendar.add(Calendar.MINUTE, tempo);
+            case 0: calendar.add(Calendar.HOUR, tempo); break;
+            case 1: calendar.add(Calendar.MINUTE, tempo); break;
+            case 2: calendar.add(Calendar.SECOND, tempo); break;
+            default: calendar.add(Calendar.MINUTE, tempo); break;
         }
         return calendar.getTime();
     }

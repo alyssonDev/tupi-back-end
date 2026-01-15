@@ -1,29 +1,15 @@
 package mobi.audax.base.bean;
 
-import java.io.Serial;
-import java.io.Serializable;
-import java.math.BigInteger;
-
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
-import javax.xml.bind.annotation.XmlTransient;
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
+import mobi.audax.base.api.asaas.model.cobranca.TipoCobrancaEnum;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
-import lombok.Data;
-import mobi.audax.base.api.asaas.model.cobranca.TipoCobrancaEnum;
+import javax.persistence.*;
+import javax.xml.bind.annotation.XmlTransient;
+import java.io.Serializable;
 
 @Getter
 @Setter
@@ -32,10 +18,9 @@ import mobi.audax.base.api.asaas.model.cobranca.TipoCobrancaEnum;
 @DynamicUpdate
 public class Cartao implements Serializable {
 
-	@Serial
     private static final long serialVersionUID = 4847989379024230290L;
 
-	@Id
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -43,7 +28,7 @@ public class Cartao implements Serializable {
     private Passageiro passageiro;
 
     @Column
-    private String creditCardNumber; 
+    private String creditCardNumber;
     @Column
     private String creditCardBrand;
     @Column
@@ -51,17 +36,17 @@ public class Cartao implements Serializable {
     private String creditCardToken;
     @Column
     private Boolean defaultPayment;
-    
+
     @Column
     private Integer cvv;
-    
+
     @Column
     private String holder;
 
     @Enumerated(EnumType.ORDINAL)
-    @Column(name =  "tipo_cartao")
+    @Column(name = "tipo_cartao")
     private TipoCobrancaEnum tipoCartao;
-    
+
     @JsonIgnore
     private String mesExpiracao;
     @JsonIgnore

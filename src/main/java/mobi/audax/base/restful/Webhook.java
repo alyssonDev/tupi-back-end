@@ -50,7 +50,14 @@ public class Webhook {
             }
 
             var pagamento = new JSONObject(notification);
-            var email = pagamento.getJSONObject("customer").getString("email");
+
+            String email = "";
+            if (pagamento.has("customer") && !pagamento.isNull("customer")) {
+                JSONObject customer = pagamento.getJSONObject("customer");
+                if (customer.has("email")) {
+                    email = customer.getString("email");
+                }
+            }
 
             var charge = pagamento.getJSONArray("charges").getJSONObject(0);
             var chargeId = charge.getString("id");

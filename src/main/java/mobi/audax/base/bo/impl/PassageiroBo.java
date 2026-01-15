@@ -260,8 +260,10 @@ public class PassageiroBo extends AbstractService<Passageiro> implements IPassag
     }
 
     public static void main(String[] args) {
-		String hash = BCrypt.hashpw("teste123", BCrypt.gensalt());
+		String hash = BCrypt.hashpw("admin", BCrypt.gensalt());
 		System.out.println(hash);
 	}
+
+//    $2a$12$I98bVHBUPe/3cYUUoUCXEOOb0LlQIIkIkFAIGxZBAyzwBCRsL3FRy
     
 }

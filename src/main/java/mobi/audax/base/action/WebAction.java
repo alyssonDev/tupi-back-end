@@ -6,28 +6,23 @@ package mobi.audax.base.action;
 
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import mobi.audax.base.bo.IMotoristaBo;
 import mobi.audax.base.bo.IPassageiroBo;
 import mobi.audax.base.commons.GenericAction;
-import mobi.audax.base.dto.PagbankCardEncrypt;
 import mobi.audax.base.dto.UserResponse;
 import mobi.audax.base.util.Constants;
 import mobi.audax.base.util.Util;
-import org.apache.commons.io.IOUtils;
 import org.apache.struts2.convention.annotation.Action;
 import org.apache.struts2.convention.annotation.InterceptorRef;
 import org.apache.struts2.convention.annotation.Result;
-import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.nio.charset.StandardCharsets;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 
 /**
  *
@@ -50,11 +45,11 @@ public class WebAction extends GenericAction {
 
     @Action(value = "recovery",
             interceptorRefs = {
-                @InterceptorRef(value = "basicStack")
+                    @InterceptorRef(value = "basicStack")
             },
             results = {
-                @Result(name = SUCCESS, location = "/web/recuperar/"),
-                @Result(name = ERROR, location = "/web/notify/")
+                    @Result(name = SUCCESS, location = "/web/recuperar/"),
+                    @Result(name = ERROR, location = "/web/notify/")
             }
     )
     public String recovery() {
@@ -86,10 +81,10 @@ public class WebAction extends GenericAction {
 
     @Action(value = "senhaUpdate",
             interceptorRefs = {
-                @InterceptorRef(value = "basicStack")
+                    @InterceptorRef(value = "basicStack")
             },
             results = {
-                @Result(name = SUCCESS, location = "/web/notify/")
+                    @Result(name = SUCCESS, location = "/web/notify/")
             }
     )
     public String senhaUpdate() {
@@ -98,9 +93,15 @@ public class WebAction extends GenericAction {
             var senha = request.getParameter("senha");
             var className = request.getParameter("class");
             switch (className) {
-                case "Passageiro" -> this.iPassageiroBo.updatePassword(id, senha);
-                case "Motorista" -> this.iMotoristaBo.updatePassword(id, senha);
-                default -> throw new Exception("Parâmetro inválido");
+                case "Passageiro":
+                    this.iPassageiroBo.updatePassword(id, senha);
+                    break;
+
+                case "Motorista":
+                    this.iMotoristaBo.updatePassword(id, senha);
+                    break;
+                default:
+                    throw new Exception("Parâmetro inválido");
             }
             addActionMessage("Senha alterada com sucesso!");
             setRedirectURL("https://play.google.com/store/apps/dev?id=9117205727352262184");

@@ -1,0 +1,47 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:9.6.24
+    container_name: db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: tupi
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./.docker/db:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:5 # Vers?o compat?vel com PostgreSQL 9
+    platform: linux/amd64
+    container_name: pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@tupi.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+
+  tomcat:
+    image: tomcat:9-jdk11-corretto
+    container_name: tomcat_server
+    restart: always
+    ports:
+      - "8080:8080"
+      - "1099:1099" # Porta JMX
+    volumes:
+      - ./.docker/server:/usr/local/tomcat/webapps
+    environment:
+      CATALINA_OPTS: "-Xms512m -Xmx1024m -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=1099 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false"
+    command: ["/usr/local/tomcat/bin/catalina.sh", "run"]
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+  tomcat_data:
