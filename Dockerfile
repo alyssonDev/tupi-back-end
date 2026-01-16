@@ -62,7 +62,7 @@ RUN apt-get update && apt-get install -y wget gnupg --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Copia o WAR gerado para o Tomcat como ROOT.war (para ser a aplicação principal)
-COPY --from=build /app/target/*.war /usr/local/tomcat/webapps/ROOT.war
+COPY --from=build /app/target/*.war /usr/local/tomcat/webapps/tupi.war
 
 # Portas
 EXPOSE 8080
