@@ -56,7 +56,8 @@ RUN mvn clean package -DskipTests
 FROM tomcat:9.0.65-jdk11-openjdk-slim
 
 # Variáveis de ambiente para otimizar o Java em containers
-ENV JAVA_OPTS="-Djava.awt.headless=true -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0"
+# XX:MaxRAMPercentage=75.0 garante que o Java deixe 25% para o SO e o Chrome
+ENV JAVA_OPTS="-Djava.awt.headless=true -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -XX:InitialRAMPercentage=50.0"
 
 # Instalação do Google Chrome Stable para o Selenium/Chrome Driver
 RUN apt-get update && apt-get install -y wget gnupg --no-install-recommends \
